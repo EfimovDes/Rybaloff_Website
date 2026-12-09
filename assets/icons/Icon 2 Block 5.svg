@@ -1,0 +1,5 @@
+<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="80" height="80" rx="40" fill="white"/>
+<path d="M27 50L40 40L53 50" stroke-width="2" stroke-linejoin="bevel" stroke="#282B31"/>
+<path d="M27 40L40 30L53 40" stroke-width="2" stroke-linejoin="bevel" stroke="#282B31"/>
+</svg>

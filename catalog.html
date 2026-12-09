@@ -1,0 +1,1365 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог — Rybaloff</title>
+  <style>
+    @font-face {
+      font-family: "Montserrat";
+      src: url("./assets/fonts/Montserrat-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("./assets/fonts/Montserrat-Medium.ttf") format("truetype");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("./assets/fonts/Montserrat-SemiBold.ttf") format("truetype");
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("./assets/fonts/Montserrat-Bold.ttf") format("truetype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Roboto Flex";
+      src: url("./assets/fonts/RobotoFlex.ttf") format("truetype");
+      font-weight: 100 1000;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --color-dark: #282B31;
+      --color-deep: #191919;
+      --color-black: #0B0B0B;
+      --color-muted: #A4A4A4;
+      --color-dim: #686A6E;
+      --color-light: #F0F0F0;
+      --color-white: #FFFFFF;
+      --color-accent: #C5FF5A;
+    }
+
+    * { box-sizing: border-box; }
+
+    html,
+    body { min-height: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      background: var(--color-white);
+      font-family: "Roboto Flex", Arial, sans-serif;
+      color: var(--color-light);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    h1,
+    h2 {
+      font-family: "Montserrat", "Roboto Flex", Arial, sans-serif;
+    }
+
+    a:hover { color: var(--color-white); }
+
+    .promo__link,
+    .hit-card__link,
+    .product-card__link {
+      display: block;
+      color: inherit;
+    }
+
+    a.promo__link:hover,
+    a.hit-card__link:hover,
+    a.product-card__link:hover {
+      color: inherit;
+    }
+
+
+    a:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    .header {
+      width: 100%;
+    }
+
+    .header__top {
+      background: var(--color-light);
+    }
+
+    .header__top-inner {
+      width: 100%;
+      max-width: 1920px;
+      height: 28px;
+      padding: 0 20px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--color-dim);
+      font-size: 12px;
+      line-height: 1.2;
+      font-weight: 400;
+    }
+
+    .header__location,
+    .header__more {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header__contacts {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--color-black);
+    }
+
+    .header__nav {
+      position: relative;
+      width: 100%;
+      max-width: 1920px;
+      min-height: 44px;
+      padding: 0 20px;
+      margin: 30px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: transparent;
+    }
+
+    a:has(> .header__logo) {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: block;
+    }
+
+    .header__logo {
+      width: 113px;
+      height: auto;
+      display: block;
+    }
+
+    .header__left,
+    .header__right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .header__catalog {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 16px 0 8px;
+      border-radius: 12px;
+      background: var(--color-accent);
+    }
+
+    .header__catalog-icon {
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+    }
+
+    .header__catalog .header__nav-text,
+    .header__nav--hero .header__catalog .header__nav-text {
+      color: var(--color-deep);
+    }
+
+    a.header__catalog:hover .header__nav-text {
+      color: var(--color-white);
+    }
+
+    .header__nav-text {
+      color: var(--color-black);
+      font-size: 14px;
+      line-height: 1.2;
+      font-weight: 500;
+    }
+
+    .header__icons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ===== Фиксированная шапка при скролле ===== */
+    .sticky-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 300;
+      display: none;
+      background: var(--color-white);
+      padding: 12px 20px;
+    }
+
+    .sticky-header--visible { display: block; }
+
+    .sticky-header .header__nav {
+      margin: 0 auto;
+      padding: 0;
+    }
+
+    .header__icon-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(11, 11, 11, 0.48);
+      color: var(--color-light);
+      backdrop-filter: blur(40px);
+      display: grid;
+      place-items: center;
+    }
+
+    .header__badge {
+      position: absolute;
+      left: 19px;
+      top: 22px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      color: var(--color-black);
+      font-size: 10px;
+      line-height: 16px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .product-card {
+      min-width: 0;
+    }
+
+
+
+    .product-card__info {
+      padding-top: 16px;
+    }
+
+    .product-card__name {
+      margin: 0;
+      color: var(--color-black);
+      font-family: "Roboto Flex", "Montserrat", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.35;
+      font-weight: 500;
+    }
+
+    .product-card__count {
+      margin: 8px 0 0;
+      color: var(--color-dim);
+      font-size: 12px;
+      line-height: 1.2;
+      font-weight: 400;
+    }
+
+    .product-card__price {
+      margin: 14px 0 0;
+      color: var(--color-black);
+      font-family: 'Roboto Flex', sans-serif;
+      font-size: 16px;
+      line-height: 1.2;
+      font-weight: 500;
+    }
+
+    
+    /* ===== Каталог ===== */
+
+    .catalog {
+      width: 100%;
+      max-width: 1920px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .catalog__breadcrumbs {
+      margin: 70px 0 0;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.2;
+      font-weight: 400;
+      color: var(--color-muted);
+    }
+
+    .catalog__breadcrumbs span + span::before {
+      content: "/";
+      margin: 0 6px;
+    }
+
+    .catalog__title {
+      margin: 21px 0 0;
+      text-align: center;
+      font-size: 74px;
+      line-height: 1.2;
+      font-weight: 800;
+      color: var(--color-black);
+    }
+
+    .catalog__body {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 12px;
+      margin-top: 96px;
+    }
+
+    .pagination {
+      margin-top: 44px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      line-height: 1;
+      font-weight: 400;
+      color: var(--color-deep);
+    }
+
+    .pagination__arrow {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--color-accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pagination__page--active {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--color-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* --- Фильтры --- */
+
+    .filters__list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .filters__item {
+      font-size: 18px;
+      line-height: 26px;
+      font-weight: 500;
+      color: var(--color-deep);
+    }
+
+    .filters__item--active {
+      font-weight: 600;
+    }
+
+    .filters__item {
+      cursor: pointer;
+      transition: opacity 0.4s ease;
+    }
+
+    .filters__item:hover {
+      opacity: 0.5;
+    }
+
+    .filters__item .filters__dot {
+      visibility: hidden;
+    }
+
+    .filters__item--active .filters__dot {
+      visibility: visible;
+    }
+
+    .filters__dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      margin-left: 8px;
+      border-radius: 50%;
+      background: var(--color-black);
+      vertical-align: middle;
+    }
+
+    .filters__section {
+      margin-top: 28px;
+    }
+
+    .filters__subtitle {
+      margin: 0 0 18px;
+      font-size: 16px;
+      line-height: 1.2;
+      font-weight: 500;
+      color: var(--color-deep);
+    }
+
+    .filters__slider {
+      position: relative;
+      height: 16px;
+    }
+
+    .filters__track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 7px;
+      height: 2px;
+      border-radius: 1px;
+      background: var(--color-muted);
+    }
+
+    .filters__range {
+      position: absolute;
+      left: 0;
+      width: 42%;
+      top: 7px;
+      height: 2px;
+      background: var(--color-black);
+    }
+
+    .filters__knob {
+      position: absolute;
+      top: 0;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--color-black);
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .filters__knob--min { left: 0; }
+    .filters__knob--max { left: 42%; }
+
+    .filters__values {
+      display: grid;
+      grid-template-columns: 1fr 16px 1fr;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .filters__value {
+      width: 100%;
+      height: 24px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--color-light);
+      font: 400 13px/1.2 "Montserrat", "Roboto Flex", Arial, sans-serif;
+      color: var(--color-dim);
+      display: flex;
+      align-items: center;
+      outline: none;
+    }
+
+    .filters__value--medium {
+      font-weight: 500;
+    }
+
+    .filters__dash {
+      width: 16px;
+      height: 2px;
+      background: var(--color-black);
+    }
+
+    .filters__checks {
+      margin-top: 38px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .filters__check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      line-height: 1.2;
+      font-weight: 400;
+      color: var(--color-deep);
+      cursor: pointer;
+      transition: opacity 0.4s ease;
+    }
+
+    .filters__check:hover {
+      opacity: 0.5;
+    }
+
+    .filters__input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .filters__check .filters__box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.4s ease, border-color 0.4s ease;
+    }
+
+    .filters__tick {
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .filters__input:checked + .filters__box {
+      background: var(--color-black);
+      border-color: var(--color-black);
+    }
+
+    .filters__input:checked + .filters__box .filters__tick {
+      opacity: 1;
+    }
+
+    .filters__box {
+      width: 16px;
+      height: 16px;
+      border: 1.5px solid var(--color-muted);
+      border-radius: 4px;
+      background: transparent;
+    }
+
+    .filters__panel {
+      padding: 20px;
+      border-radius: 12px;
+      background: #F9F9F9;
+    }
+
+    /* --- Мобильные фильтры: кнопка, шторка, подложка --- */
+    .filters-toggle { display: none; }
+    .filters-overlay { display: none; }
+    .filters__close { display: none; }
+
+    /* --- Сетка товаров --- */
+
+    .catalog__grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 12px;
+      row-gap: 20px;
+      align-content: start;
+    }
+
+    @media (min-width: 1440px) {
+      .catalog__grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .catalog {
+      margin-bottom: 120px;
+    }
+
+    .catalog .product-card {
+      height: 100%;
+    }
+
+    .catalog .product-card__media {
+      overflow: hidden;
+      border-radius: 12px;
+      background: var(--color-light);
+      aspect-ratio: 290 / 309;
+    }
+
+    .catalog .product-card__image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .catalog .product-card:hover .product-card__image {
+      transform: scale(1.15);
+    }
+
+    .catalog .product-card__link {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .catalog .product-card__info {
+      padding-top: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .catalog .product-card__name {
+      font-size: 18px;
+      line-height: 23px;
+    }
+
+    .catalog .product-card__count {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--color-muted);
+    }
+
+    .catalog .product-card__price {
+      margin-top: auto;
+      padding-top: 12px;
+      font-size: 20px;
+      font-weight: 500;
+    }
+
+    /* ===== Подвал ===== */
+
+        .footer {
+      position: relative;
+      width: calc(100% - 8px);
+      max-width: 1920px;
+      min-height: 560px;
+      padding: 30px;
+      padding-bottom: calc((100% - 60px) * 0.14035 + 149px);
+      overflow: hidden;
+      background: var(--color-dark);
+      border: 4px solid var(--color-white);
+      border-radius: 24px;
+    }
+
+    .footer__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      width: 100%;
+    }
+
+    .footer__col {
+      min-width: 0;
+    }
+
+    .footer__col--nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .footer__label {
+      margin: 0 0 10px;
+      color: var(--color-dim);
+      font-size: 12px;
+      line-height: 1.2;
+      font-weight: 500;
+    }
+
+    .footer__address,
+    .footer__phone,
+    .footer__email {
+      margin: 0;
+      color: var(--color-white);
+      font-size: 20px;
+      line-height: 1.18;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .footer__address {
+      max-width: 250px;
+      margin-bottom: 28px;
+    }
+
+    .footer__phone {
+      white-space: nowrap;
+      margin-bottom: 30px;
+    }
+
+    .footer__email { white-space: nowrap; }
+
+    .footer__subtext {
+      margin: 4px 0 0;
+      color: var(--color-dim);
+      font-size: 12px;
+      line-height: 1.35;
+      font-weight: 400;
+    }
+
+    .footer__block + .footer__block { margin-top: 28px; }
+
+    .socials {
+      display: flex;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .socials__link {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      background: var(--color-black);
+      border-radius: 7px;
+      line-height: 0;
+      transition: background 0.4s ease;
+    }
+
+    .socials__link:hover { background: rgba(11, 11, 11, 0.5); }
+
+    .socials__icon { pointer-events: none; }
+    .socials__link:focus-visible { outline-color: var(--color-accent); }
+
+    .socials__icon {
+      display: block;
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+    }
+
+    .footer__list {
+      display: grid;
+      gap: 9px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .footer__link {
+      color: var(--color-white);
+      font-size: 14px;
+      line-height: 1.2;
+      font-weight: 500;
+    }
+
+    .footer__phone,
+    .footer__email,
+    .footer__link,
+    .footer__legal-link {
+      transition: opacity 0.4s ease;
+    }
+
+    .footer__phone:hover,
+    .footer__email:hover,
+    .footer__link:hover {
+      opacity: 0.5;
+    }
+
+    a.footer__link:hover {
+      color: var(--color-white);
+    }
+
+    a.footer__legal-link:hover {
+      color: var(--color-dim);
+    }
+
+    .footer__legal {
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .footer__legal-link {
+      color: var(--color-dim);
+      font-size: 12px;
+      line-height: 1.2;
+      font-weight: 400;
+    }
+
+    .footer__legal-link:hover { opacity: 0.5; }
+
+    a:has(> .footer__logo) {
+      position: absolute;
+      left: 30px;
+      right: 30px;
+      bottom: 30px;
+      display: block;
+    }
+
+    .footer__logo {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ===== Текстовые кнопки шапки ===== */
+    .header__nav-text,
+    .header__top-inner span {
+      transition: opacity 0.4s ease;
+    }
+
+    .header__nav-text:not(.header__catalog .header__nav-text):hover,
+    .header__top-inner span:hover {
+      opacity: 0.5;
+    }
+
+    /* ===== Курсор-рука на интерактивных элементах ===== */
+    a,
+    button,
+    .header__catalog,
+    .header__catalog-icon,
+    .header__icon-btn,
+    .header__top-inner span,
+    .accordion__button {
+      cursor: pointer;
+    }
+
+    /* ===== Анимации кнопок с фоном ===== */
+    a.header__catalog,
+    .header__icon-btn,
+    .pagination__arrow {
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    a.header__catalog:hover,
+    .header__icon-btn:hover,
+    .pagination__arrow:hover {
+      background-color: var(--color-dark);
+      color: var(--color-white);
+    }
+
+    .pagination__arrow {
+      color: #0B0B0B;
+    }
+
+    .pagination__arrow svg path {
+      transition: stroke 0.4s ease;
+    }
+
+    .header__catalog-icon svg circle {
+      transition: fill 0.4s ease;
+    }
+
+    a.header__catalog:hover .header__catalog-icon svg circle {
+      fill: var(--color-white);
+    }
+
+
+
+
+
+    /* ===== Адаптив: ≤992px — одна колонка ===== */
+    @media (max-width: 992px) {
+      .header__left > .header__nav-text,
+      .header__right > .header__nav-text {
+        display: none;
+      }
+
+      .header__nav { justify-content: flex-start; gap: 8px; }
+      a:has(> .header__logo) { position: static; transform: none; margin-right: auto; }
+      .header__left { order: 2; margin-left: 0; }
+      .header__right { order: 3; }
+      .header__icon-btn[aria-label="Поиск"], .header__icon-btn[aria-label="Избранное"] { display: none; }
+      .trust { padding: 60px 20px; }
+      .trust__stats { grid-template-columns: 1fr; justify-content: stretch; margin-top: 48px; }
+      .faq { padding: 60px 20px; }
+      .faq__grid { grid-template-columns: 1fr; }
+      .faq__left, .faq__list { grid-column: auto; }
+
+      .footer__grid { grid-template-columns: 1fr 1fr; }
+      .footer__col--nav { grid-column: 1 / -1; }
+      .footer__col--legal { grid-column: 1 / -1; }
+      .hit-card { flex-basis: calc((100% - 12px) / 2); }
+      .hits__arrows { position: static; margin-top: 16px; }
+      .socials-banner {
+        height: auto;
+        min-height: 400px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px;
+      }
+      .socials-banner__img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+      .socials-banner__title { position: static; }
+      .socials-banner__text { position: static; margin-top: 8px; }
+      .socials-banner__list { position: static; margin-top: auto; padding-top: 24px; }
+    }
+
+
+    /* ===== Адаптив: ≤992px — одна колонка, фильтры за кнопкой ===== */
+    @media (max-width: 992px) {
+      .catalog__body { grid-template-columns: 1fr; margin-top: 0; }
+      .catalog__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .filters-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 44px;
+        margin: 60px 0 10px;
+        padding: 0 24px;
+        border: 0;
+        border-radius: 10px;
+        background: var(--color-light);
+        color: var(--color-dark);
+        font: 500 14px/1 "Montserrat", "Roboto Flex", Arial, sans-serif;
+        cursor: pointer;
+        transition: background 0.4s ease, transform 0.15s ease;
+      }
+      .filters-toggle:hover { background: #E2E2E2; }
+      .filters-toggle:active { transform: scale(0.97); }
+      .filters-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        background: rgba(11, 11, 11, 0.5);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+      }
+      .filters-overlay--open { opacity: 1; pointer-events: auto; }
+      .filters {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 100;
+        max-height: 80vh;
+        overflow-y: auto;
+        background: var(--color-white);
+        border-radius: 20px 20px 0 0;
+        transform: translateY(100%);
+        visibility: hidden;
+        transition: transform 0.3s ease, visibility 0s linear 0.3s;
+      }
+      .filters--open {
+        transform: translateY(0);
+        visibility: visible;
+        transition: transform 0.3s ease;
+      }
+      .filters__panel { background: var(--color-white); border-radius: 0; padding: 8px 20px 32px; }
+      .filters__close {
+        display: grid;
+        place-items: center;
+        position: sticky;
+        top: 10px;
+        margin-left: auto;
+        margin-right: -10px;
+        width: 40px;
+        height: 40px;
+        border: 0;
+        border-radius: 50%;
+        background: var(--color-light);
+        color: var(--color-dark);
+        cursor: pointer;
+        z-index: 2;
+      }
+    }
+    /* ===== Адаптив: смартфон (≤640px) ===== */
+    @media (max-width: 640px) {
+      .catalog__title { font-size: 52px; }
+      .catalog__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
+      .catalog .product-card { margin-bottom: 0; }
+      .catalog .product-card__price { padding-top: 8px; }
+      .promo__title { font-size: 52px; }
+      .brand__title { font-size: 34px; }
+      .socials-banner__title { font-size: 34px; line-height: 34px; }
+      .trust__title { font-size: 31px; }
+      .faq__title { font-size: 31px; }
+      .hits__title { font-size: 29px; }
+      .trust__num { font-size: 59px; }
+      .trust-card__title { font-size: 19px; }
+      .accordion__icon,
+      .faq__list .accordion__icon { font-size: 18px; }
+      .footer__email { font-size: 17px; }
+      .hit-card__name,
+      .hit-card__price { font-size: 15px; }
+      .product-card__price { font-size: 14px; }
+      .hero__text { font-size: 17px; }
+      .filters__item { font-size: 15px; line-height: 22px; }
+      .filters__subtitle { font-size: 14px; }
+      .filters__check { font-size: 14px; }
+      .catalog .product-card__name { font-size: 15px; line-height: 19px; }
+      .catalog .product-card__price { font-size: 17px; }
+      .product__title { font-size: 28px; }
+      .products__title { font-size: 28px; }
+      .product__price { font-size: 24px; }
+      .header__contacts > span:first-child { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="sticky-header">
+  <nav class="header__nav" aria-label="Основная навигация">
+    <a href="./index.html" aria-label="RYBALOFF — на главную"><img class="header__logo" src="./assets/logo/rybaloff-small-dark.svg" alt="RYBALOFF" width="171" height="24"></a>
+
+    <div class="header__left">
+      <a href="./catalog.html" class="header__catalog">
+        <span class="header__catalog-icon" aria-hidden="true">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="8" cy="8" r="2" fill="#0B0B0B"/>
+            <circle cx="2" cy="8" r="2" fill="#0B0B0B"/>
+            <circle cx="2" cy="2" r="2" fill="#0B0B0B"/>
+            <circle cx="8" cy="2" r="2" fill="#0B0B0B"/>
+          </svg>
+        </span>
+        <span class="header__nav-text">Каталог</span>
+      </a>
+      <span class="header__nav-text">О нас</span>
+      <span class="header__nav-text">Медиа</span>
+    </div>
+
+    <div class="header__right">
+      <span class="header__nav-text">Покупателю</span>
+      <span class="header__nav-text">Контакты</span>
+
+      <div class="header__icons">
+        <div class="header__icon-btn" aria-label="Поиск">
+          <svg width="20" height="20" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="6.53333" cy="6.53333" r="6.03333" stroke="currentColor"/>
+            <path d="M14.0001 13.9999L10.7334 10.7333" stroke="currentColor"/>
+          </svg>
+        </div>
+        <div class="header__icon-btn" aria-label="Корзина">
+          <svg width="22" height="20" viewBox="0 0 17 15" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M2.49219 3.3H14.4922L16.4922 14.5H0.492188L2.49219 3.3Z" stroke-linejoin="bevel" stroke="currentColor"/>
+            <path d="M11.4922 3.3V0.5H5.49219V3.3" stroke="currentColor"/>
+          </svg>
+          <span class="header__badge">3</span>
+        </div>
+        <div class="header__icon-btn" aria-label="Избранное">
+          <svg width="22" height="20" viewBox="0 0 17 15" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M8.5 1.81371C6.66989 0.0620972 3.70269 0.0620972 1.87258 1.81371C0.0424725 3.56532 0.0424721 6.40524 1.87258 8.15685L8.5 14.5L15.1274 8.15685C16.9575 6.40524 16.9575 3.56532 15.1274 1.81371C13.2973 0.0620972 10.3301 0.0620972 8.5 1.81371Z" stroke="currentColor" stroke-linejoin="bevel"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </nav>
+</div>
+  
+<header class="header">
+    <div class="header__top">
+      <div class="header__top-inner">
+        <div class="header__location">
+          <svg width="9" height="12" viewBox="0 0 9 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path opacity="0.7" d="M4.5 0C6.98536 0 9 2.08006 9 4.64551C8.99977 7.30177 6.35081 9.90512 4.78125 12H4.21973C2.80391 10.0821 0.000312107 6.7216 0 4.64551C0 2.0801 2.01471 7.66088e-05 4.5 0ZM4.5 3.09668C3.67165 3.09681 3 3.79044 3 4.64551C3.00023 5.50038 3.6718 6.19323 4.5 6.19336C5.32831 6.19336 5.99977 5.50046 6 4.64551C6 3.79036 5.32845 3.09668 4.5 3.09668Z" fill="#0B0B0B"/>
+          </svg>
+          <span>г. Москва и МО</span>
+        </div>
+
+        <div class="header__contacts">
+          <span>sale@rybaloff.ru</span>
+          <span>8 987 654 32 10</span>
+          <span class="header__more">
+            <span>Еще</span>
+            <svg width="6" height="4" viewBox="0 0 6 4" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M0.353516 0.353554L2.85352 2.85355L5.35352 0.353554" stroke="#0B0B0B"/>
+            </svg>
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="header__nav" aria-label="Основная навигация">
+    <a href="./index.html" aria-label="RYBALOFF — на главную"><img class="header__logo" src="./assets/logo/rybaloff-small-dark.svg" alt="RYBALOFF" width="171" height="24"></a>
+
+    <div class="header__left">
+      <a href="./catalog.html" class="header__catalog">
+        <span class="header__catalog-icon" aria-hidden="true">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="8" cy="8" r="2" fill="#0B0B0B"/>
+            <circle cx="2" cy="8" r="2" fill="#0B0B0B"/>
+            <circle cx="2" cy="2" r="2" fill="#0B0B0B"/>
+            <circle cx="8" cy="2" r="2" fill="#0B0B0B"/>
+          </svg>
+        </span>
+        <span class="header__nav-text">Каталог</span>
+      </a>
+      <span class="header__nav-text">О нас</span>
+      <span class="header__nav-text">Медиа</span>
+    </div>
+
+    <div class="header__right">
+      <span class="header__nav-text">Покупателю</span>
+      <span class="header__nav-text">Контакты</span>
+
+      <div class="header__icons">
+        <div class="header__icon-btn" aria-label="Поиск">
+          <svg width="20" height="20" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="6.53333" cy="6.53333" r="6.03333" stroke="currentColor"/>
+            <path d="M14.0001 13.9999L10.7334 10.7333" stroke="currentColor"/>
+          </svg>
+        </div>
+        <div class="header__icon-btn" aria-label="Корзина">
+          <svg width="22" height="20" viewBox="0 0 17 15" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M2.49219 3.3H14.4922L16.4922 14.5H0.492188L2.49219 3.3Z" stroke-linejoin="bevel" stroke="currentColor"/>
+            <path d="M11.4922 3.3V0.5H5.49219V3.3" stroke="currentColor"/>
+          </svg>
+          <span class="header__badge">3</span>
+        </div>
+        <div class="header__icon-btn" aria-label="Избранное">
+          <svg width="22" height="20" viewBox="0 0 17 15" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M8.5 1.81371C6.66989 0.0620972 3.70269 0.0620972 1.87258 1.81371C0.0424725 3.56532 0.0424721 6.40524 1.87258 8.15685L8.5 14.5L15.1274 8.15685C16.9575 6.40524 16.9575 3.56532 15.1274 1.81371C13.2973 0.0620972 10.3301 0.0620972 8.5 1.81371Z" stroke="currentColor" stroke-linejoin="bevel"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="catalog">
+    <nav class="catalog__breadcrumbs" aria-label="Хлебные крошки">
+      <span>Главная</span><span>Каталог</span>
+    </nav>
+    <h1 class="catalog__title">КАТАЛОГ</h1>
+
+    <button class="filters-toggle" type="button" aria-label="Открыть фильтры">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1 2.5H13M3 7H11M5.5 11.5H8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Фильтры
+    </button>
+
+    <div class="catalog__body">
+      <aside class="filters" aria-label="Фильтры">
+        <div class="filters__panel">
+          <button class="filters__close" type="button" aria-label="Закрыть фильтры">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1 1L13 13M13 1L1 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <ul class="filters__list">
+            <li class="filters__item filters__item--active" data-filter="all">Все товары<span class="filters__dot"></span></li>
+            <li class="filters__item" data-filter="rods">Удилища<span class="filters__dot"></span></li>
+            <li class="filters__item" data-filter="reels">Катушки<span class="filters__dot"></span></li>
+            <li class="filters__item" data-filter="accessories">Аксессуары<span class="filters__dot"></span></li>
+          </ul>
+
+          <div class="filters__section">
+            <h2 class="filters__subtitle">Стоимость, руб.</h2>
+            <div class="filters__slider">
+              <div class="filters__track"></div>
+              <div class="filters__range"></div>
+              <span class="filters__knob filters__knob--min"></span>
+              <span class="filters__knob filters__knob--max"></span>
+            </div>
+            <div class="filters__values">
+              <input class="filters__value" id="filter-price-min" type="text" inputmode="numeric" value="0" aria-label="Цена от">
+              <span class="filters__dash"></span>
+              <input class="filters__value" id="filter-price-max" type="text" inputmode="numeric" value="100 000" aria-label="Цена до">
+            </div>
+          </div>
+
+          <div class="filters__checks">
+            <label class="filters__check"><input type="checkbox" class="filters__input"><span class="filters__box"><svg class="filters__tick" width="10" height="8" viewBox="0 0 10 8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1 4L3.5 6.5L9 1" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Летняя</label>
+            <label class="filters__check"><input type="checkbox" class="filters__input"><span class="filters__box"><svg class="filters__tick" width="10" height="8" viewBox="0 0 10 8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1 4L3.5 6.5L9 1" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Зимняя</label>
+            <label class="filters__check"><input type="checkbox" class="filters__input"><span class="filters__box"><svg class="filters__tick" width="10" height="8" viewBox="0 0 10 8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1 4L3.5 6.5L9 1" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Поплавочная</label>
+            <label class="filters__check"><input type="checkbox" class="filters__input"><span class="filters__box"><svg class="filters__tick" width="10" height="8" viewBox="0 0 10 8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1 4L3.5 6.5L9 1" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Спиннинговая</label>
+          </div>
+        </div>
+      </aside>
+
+      <div class="filters-overlay" aria-hidden="true"></div>
+
+      <section class="catalog__grid" aria-label="Товары каталога">
+      <article class="product-card"><a href="./product.html" class="product-card__link">
+        <div class="product-card__media"><img class="product-card__image" src="./assets/images/photo/travel-pack-4-piece.jpg" alt="Travel Pack 4-Piece"></div>
+        <div class="product-card__info">
+          <h3 class="product-card__name">Travel Pack 4-Piece</h3>
+          <p class="product-card__count">Компактное четырёхчастное тревел-удилище для поездок и мобильной рыбалки</p>
+          <p class="product-card__price">14 990 ₽</p>
+        </div>
+      </a></article>
+      <article class="product-card"><a href="./product.html" class="product-card__link">
+        <div class="product-card__media"><img class="product-card__image" src="./assets/images/photo/heavy-carp-feeder-360.jpg" alt="Heavy Carp-Feeder 360"></div>
+        <div class="product-card__info">
+          <h3 class="product-card__name">Heavy Carp-Feeder 360</h3>
+          <p class="product-card__count">Мощное удилище для карповой или фидерной ловли с расчётом на дальний заброс</p>
+          <p class="product-card__price">12 490 ₽</p>
+        </div>
+      </a></article>
+      <article class="product-card"><a href="./product.html" class="product-card__link">
+        <div class="product-card__media"><img class="product-card__image" src="./assets/images/photo/classic-cork-210.jpg" alt="Classic Cork 210"></div>
+        <div class="product-card__info">
+          <h3 class="product-card__name">Classic Cork 210</h3>
+          <p class="product-card__count">Спиннинг в классическом стиле с натуральной пробковой рукоятью</p>
+          <p class="product-card__price">9 990 ₽</p>
+        </div>
+      </a></article>
+      <article class="product-card"><a href="./product.html" class="product-card__link">
+        <div class="product-card__media"><img class="product-card__image" src="./assets/images/photo/ultralight-cork-cast.jpg" alt="Ultralight Cork Cast"></div>
+        <div class="product-card__info">
+          <h3 class="product-card__name">Ultralight Cork Cast</h3>
+          <p class="product-card__count">Кастинговое удилище с разнесённой рукоятью из натуральной пробки и курковым держателем</p>
+          <p class="product-card__price">13 490 ₽</p>
+        </div>
+      </a></article>
+      <article class="product-card"><a href="./product.html" class="product-card__link">
+        <div class="product-card__media"><img class="product-card__image" src="./assets/images/photo/allround-cork-spin.jpg" alt="Allround Cork Spin"></div>
+        <div class="product-card__info">
+          <h3 class="product-card__name">Allround Cork Spin</h3>
+          <p class="product-card__count">Универсальный спиннинг с классической пробковой рукоятью</p>
+          <p class="product-card__price">8 990 ₽</p>
+        </div>
+      </a></article>
+      <article class="product-card"><a href="./product.html" class="product-card__link">
+        <div class="product-card__media"><img class="product-card__image" src="./assets/images/photo/bfs-stealth-gold.jpg" alt="BFS Stealth Gold"></div>
+        <div class="product-card__info">
+          <h3 class="product-card__name">BFS Stealth Gold</h3>
+          <p class="product-card__count">Компактный низкопрофильный матово-чёрный мультипликатор с золотистыми деталями</p>
+          <p class="product-card__price">11 990 ₽</p>
+        </div>
+      </a></article>
+      <article class="product-card"><a href="./product.html" class="product-card__link">
+        <div class="product-card__media"><img class="product-card__image" src="./assets/images/photo/classic-silver-cork.jpg" alt="Classic Silver Cork"></div>
+        <div class="product-card__info">
+          <h3 class="product-card__name">Classic Silver Cork</h3>
+          <p class="product-card__count">Низкопрофильный мультипликатор в серебристом корпусе с пробковыми кнобами</p>
+          <p class="product-card__price">12 990 ₽</p>
+        </div>
+      </a></article>
+      <article class="product-card"><a href="./product.html" class="product-card__link">
+        <div class="product-card__media"><img class="product-card__image" src="./assets/images/photo/graphite-spin-3000.jpg" alt="Graphite Spin 3000"></div>
+        <div class="product-card__info">
+          <h3 class="product-card__name">Graphite Spin 3000</h3>
+          <p class="product-card__count">Безынерционная катушка в тёмно-графитовом исполнении</p>
+          <p class="product-card__price">6 490 ₽</p>
+        </div>
+      </a></article>
+      <article class="product-card"><a href="./product.html" class="product-card__link">
+        <div class="product-card__media"><img class="product-card__image" src="./assets/images/photo/propeller-shad-95.jpg" alt="Propeller Shad 95"></div>
+        <div class="product-card__info">
+          <h3 class="product-card__name">Propeller Shad 95</h3>
+          <p class="product-card__count">Составной воблер с хвостовым пропеллером для различной проводки</p>
+          <p class="product-card__price">1 290 ₽</p>
+        </div>
+      </a></article>
+      <article class="product-card"><a href="./product.html" class="product-card__link">
+        <div class="product-card__media"><img class="product-card__image" src="./assets/images/photo/silver-minnow-110.jpg" alt="Silver Minnow 110"></div>
+        <div class="product-card__info">
+          <h3 class="product-card__name">Silver Minnow 110</h3>
+          <p class="product-card__count">Прогонистый воблер-минноу с прозрачной лопаткой и тёмной спинкой</p>
+          <p class="product-card__price">1 090 ₽</p>
+        </div>
+      </a></article>
+      <article class="product-card"><a href="./product.html" class="product-card__link">
+        <div class="product-card__media"><img class="product-card__image" src="./assets/images/photo/amber-grub-75.jpg" alt="Amber Grub 75"></div>
+        <div class="product-card__info">
+          <h3 class="product-card__name">Amber Grub 75</h3>
+          <p class="product-card__count">Силиконовая приманка в янтарно-коричневом оттенке на классической джиг-головке</p>
+          <p class="product-card__price">690 ₽</p>
+        </div>
+      </a></article>
+      <article class="product-card"><a href="./product.html" class="product-card__link">
+        <div class="product-card__media"><img class="product-card__image" src="./assets/images/photo/hammered-spoon-18.jpg" alt="Hammered Spoon 18"></div>
+        <div class="product-card__info">
+          <h3 class="product-card__name">Hammered Spoon 18</h3>
+          <p class="product-card__count">Колеблющаяся блёсна с рельефной поверхностью и ярким красным акцентом</p>
+          <p class="product-card__price">890 ₽</p>
+        </div>
+      </a></article>
+      </section>
+    </div>
+
+    <nav class="pagination" aria-label="Навигация по страницам">
+      <span class="pagination__arrow" aria-label="Назад">
+        <svg width="17" height="13" viewBox="0 0 17 13" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M7 0.353516L1 6.35352L7 12.3535" stroke="currentColor"/>
+          <path d="M1 6.35352L17 6.35352" stroke="currentColor"/>
+        </svg>
+      </span>
+      <span class="pagination__page pagination__page--active">1</span>
+      <span class="pagination__page">2</span>
+      <span class="pagination__page">…</span>
+      <span class="pagination__page">5</span>
+      <span class="pagination__arrow" aria-label="Вперёд">
+        <svg width="17" height="13" viewBox="0 0 17 13" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M10 0.353516L16 6.35352L10 12.3535" stroke="currentColor"/>
+          <path d="M16 6.35352L0 6.35352" stroke="currentColor"/>
+        </svg>
+      </span>
+    </nav>
+  </main>
+
+<footer class="footer" aria-label="Подвал сайта">
+    <div class="footer__grid">
+      <section class="footer__col footer__col--address" aria-label="Адрес">
+        <h2 class="footer__label">Адрес главного офиса</h2>
+        <p class="footer__address">СПБ, ул. Малая Медведица, 96А</p>
+        <div class="footer__block">
+          <h2 class="footer__label">Время работы:</h2>
+          <p class="footer__subtext">ПН–ПТ с 9:00 до 17:00</p>
+        </div>
+      </section>
+
+      <section class="footer__col footer__col--contacts" aria-label="Контакты">
+        <h2 class="footer__label">Телефон</h2>
+        <p class="footer__phone">8 987 654 3210</p>
+        <div class="footer__block">
+          <h2 class="footer__label">Почта</h2>
+          <p class="footer__email">sale@rybaloff.ru</p>
+        </div>
+        <div class="footer__block">
+          <h2 class="footer__label">Соц. сети</h2>
+          <div class="socials">
+            <a class="socials__link" href="https://t.me/rybaloff" target="_blank" rel="noopener" aria-label="Telegram">
+              <img class="socials__icon" src="./assets/icons/social-telegram.svg" alt="">
+            </a>
+            <a class="socials__link" href="https://vk.com/rybaloff" target="_blank" rel="noopener" aria-label="VKontakte">
+              <img class="socials__icon" src="./assets/icons/social-vk.svg" alt="">
+            </a>
+            <a class="socials__link" href="https://rutube.ru/@rybaloff" target="_blank" rel="noopener" aria-label="Rutube">
+              <img class="socials__icon" src="./assets/icons/social-rutube.svg" alt="">
+            </a>
+            <a class="socials__link" href="https://max.ru/rybaloff" target="_blank" rel="noopener" aria-label="Max">
+              <img class="socials__icon" src="./assets/icons/social-max.svg" alt="">
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="footer__col footer__col--nav" aria-label="Меню и покупателю">
+        <div class="footer__nav-group" aria-label="Меню">
+          <h2 class="footer__label">Меню</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="https://rybaloff.ru/actions/" target="_blank" rel="noopener">Акции</a></li>
+            <li><a class="footer__link" href="https://rybaloff.ru/rods/" target="_blank" rel="noopener">Удилища</a></li>
+            <li><a class="footer__link" href="https://rybaloff.ru/reels/" target="_blank" rel="noopener">Катушки</a></li>
+            <li><a class="footer__link" href="https://rybaloff.ru/accessories/" target="_blank" rel="noopener">Аксессуары</a></li>
+            <li><a class="footer__link" href="https://rybaloff.ru/catalog/" target="_blank" rel="noopener">Каталог</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__nav-group" aria-label="Покупателю">
+          <h2 class="footer__label">Покупателю</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="https://rybaloff.ru/payment/" target="_blank" rel="noopener">Оплата</a></li>
+            <li><a class="footer__link" href="https://rybaloff.ru/delivery/" target="_blank" rel="noopener">Доставка</a></li>
+            <li><a class="footer__link" href="https://rybaloff.ru/returns/" target="_blank" rel="noopener">Возврат и обмен</a></li>
+            <li><a class="footer__link" href="https://rybaloff.ru/warranty/" target="_blank" rel="noopener">Гарантия</a></li>
+            <li><a class="footer__link" href="https://rybaloff.ru/requisites/" target="_blank" rel="noopener">Реквизиты</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="footer__col footer__col--legal" aria-label="Условия">
+        <div class="footer__legal">
+          <a class="footer__legal-link" href="https://rybaloff.ru/privacy/" target="_blank" rel="noopener">Условия политики конфиденциальности</a>
+          <a class="footer__legal-link" href="https://rybaloff.ru/" target="_blank" rel="noopener">Разработка сайта WolkWolk</a>
+        </div>
+      </section>
+    </div>
+
+    <a href="./index.html" aria-label="RYBALOFF — на главную"><img class="footer__logo" src="./assets/logo/rybaloff-large-dark.svg" alt="RYBALOFF" width="1140" height="160"></a>
+  </footer>
+  <script src="./src/main.js"></script>
+</body>
+</html>

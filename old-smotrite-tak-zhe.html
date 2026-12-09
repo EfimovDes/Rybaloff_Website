@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Смотрите так же — старая версия (сетка)</title>
+<style>
+body { margin: 0; padding: 40px; background: #fff; }
+.products__grid { display: grid; grid-template-columns: repeat(4, 290px); gap: 12px; }
+.product-card__image { width: 100%; aspect-ratio: 290 / 309; object-fit: contain; background: #F0F0F0; border-radius: 12px; display: block; }
+.product-card__name { margin: 24px 0 0; font: 500 17px/1.2 'Roboto Flex', sans-serif; color: #0B0B0B; }
+.product-card__count { margin: 22px 0 0; font: 400 13px/1.2 sans-serif; color: #A4A4A4; }
+.product-card__price { margin: 21px 0 0; font: 500 17px/1.2 'Roboto Flex', sans-serif; color: #0B0B0B; }
+</style>
+</head>
+<body>
+<!-- Старая версия блока «Смотрите так же» (сетка из 4 карточек) со страницы товара -->
+  <section class="products" aria-label="Смотрите так же">
+    <h2 class="products__title">Смотрите так же</h2>
+    <div class="products__grid">
+      <article class="product-card">
+        <img class="product-card__image" src="./assets/images/product-1.jpg" alt="Катушка">
+        <div class="product-card__info">
+          <h3 class="product-card__name">Хлыст Narval Frost Ice Rod Long Handle Gen 2 58см</h3>
+          <p class="product-card__count">Более 100 товаров</p>
+          <p class="product-card__price">12 000 ₽</p>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <img class="product-card__image" src="./assets/images/product-2.jpg" alt="Удилище">
+        <div class="product-card__info">
+          <h3 class="product-card__name">Хлыст Narval Frost Ice Rod Long Handle Gen 2 58см</h3>
+          <p class="product-card__count">Более 100 товаров</p>
+          <p class="product-card__price">12 000 ₽</p>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <img class="product-card__image" src="./assets/images/product-3.jpg" alt="Воблер">
+        <div class="product-card__info">
+          <h3 class="product-card__name">Хлыст Narval Frost Ice Rod Long Handle Gen 2 58см</h3>
+          <p class="product-card__count">Более 100 товаров</p>
+          <p class="product-card__price">12 000 ₽</p>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <img class="product-card__image" src="./assets/images/product-2.jpg" alt="Удилище">
+        <div class="product-card__info">
+          <h3 class="product-card__name">Хлыст Narval Frost Ice Rod Long Handle Gen 2 58см</h3>
+          <p class="product-card__count">Более 100 товаров</p>
+          <p class="product-card__price">12 000 ₽</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</body>
+</html>

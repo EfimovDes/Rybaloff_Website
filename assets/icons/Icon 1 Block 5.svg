@@ -1,0 +1,23 @@
+<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="80" height="80" rx="40" fill="white"/>
+<mask id="stroke0_322_880" maskUnits="userSpaceOnUse" x="26" y="25.2" width="12" height="12" fill="black">
+<rect fill="white" x="26" y="25.2" width="12" height="12"/>
+<path d="M28 27.2H36V35.2H28V27.2Z"/>
+</mask>
+<rect x="28" y="27.2" width="8" height="8" stroke-width="4" stroke-linejoin="bevel" stroke="#282B31" mask="url(#stroke0_322_880)"/>
+<mask id="stroke1_322_880" maskUnits="userSpaceOnUse" x="26" y="42.8" width="12" height="12" fill="black">
+<rect fill="white" x="26" y="42.8" width="12" height="12"/>
+<path d="M28 44.8H36V52.8H28V44.8Z"/>
+</mask>
+<rect x="28" y="44.8" width="8" height="8" stroke-width="4" stroke-linejoin="bevel" stroke="#282B31" mask="url(#stroke1_322_880)"/>
+<mask id="stroke2_322_880" maskUnits="userSpaceOnUse" x="42" y="25.2" width="12" height="12" fill="black">
+<rect fill="white" x="42" y="25.2" width="12" height="12"/>
+<path d="M44 27.2H52V35.2H44V27.2Z"/>
+</mask>
+<rect x="44" y="27.2" width="8" height="8" stroke-width="4" stroke-linejoin="bevel" stroke="#282B31" mask="url(#stroke2_322_880)"/>
+<mask id="stroke3_322_880" maskUnits="userSpaceOnUse" x="42" y="42.8" width="12" height="12" fill="black">
+<rect fill="white" x="42" y="42.8" width="12" height="12"/>
+<path d="M44 44.8H52V52.8H44V44.8Z"/>
+</mask>
+<rect x="44" y="44.8" width="8" height="8" stroke-width="4" stroke-linejoin="bevel" stroke="#282B31" mask="url(#stroke3_322_880)"/>
+</svg>
